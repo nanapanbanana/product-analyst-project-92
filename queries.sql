@@ -43,7 +43,7 @@ order by average_income;
 --6.3
 with a as (
 	select e.first_name || ' ' || e.last_name as seller,
-	to_char(s.sale_date, 'FMDay') as day_of_week,
+	to_char(s.sale_date, 'FMday') as day_of_week,
 	FLOOR(SUM(s.quantity * p.price)) as income,
 	extract(ISODOW from sale_date) as n_day
 	from employees e 
